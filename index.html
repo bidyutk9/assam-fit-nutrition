@@ -4,66 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#145c3c">
 <title>Assam Fit & Nutrition</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#18352a}
-header{background:#145c3c;color:white;padding:25px 16px;text-align:center}
-header h1{margin:0}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f2;color:#18352a
+}
+header{
+ background:#145c3c;color:white;
+ padding:25px 16px;text-align:center
+}
+header h1{margin:0;font-size:27px}
 header p{margin-bottom:0}
-main{max-width:850px;margin:20px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
-h2{font-size:20px;color:#17613f}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-label{font-size:14px;font-weight:bold;display:block;margin-bottom:6px}
-input,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:8px;font-size:15px;background:white}
-button{background:#17613f;color:white;border:0;padding:13px 18px;border-radius:9px;cursor:pointer;font-weight:bold;width:100%;margin-top:14px}
+main{max-width:900px;margin:20px auto;padding:12px}
+.card{
+ background:white;padding:20px;border-radius:15px;
+ margin-bottom:16px;box-shadow:0 3px 12px #0000000d
+}
+h2{font-size:20px;color:#17613f;margin-top:0}
+h3{margin:8px 0}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+label{
+ font-size:14px;font-weight:bold;
+ display:block;margin-bottom:6px
+}
+input,select{
+ width:100%;padding:12px;border:1px solid #cbd5ce;
+ border-radius:8px;font-size:15px;background:white;
+ color:#18352a
+}
+button{
+ background:#17613f;color:white;border:0;
+ padding:13px 18px;border-radius:9px;
+ cursor:pointer;font-weight:bold;width:100%;
+ margin-top:14px;font-size:15px
+}
 button:hover{background:#10462e}
-.result{background:#e8f5ec;padding:15px;border-radius:10px;margin-top:15px}
+.result{
+ background:#e8f5ec;padding:15px;
+ border-radius:10px;margin-top:15px
+}
 .big{font-size:28px;font-weight:bold;color:#17613f}
-.foodrow{display:grid;grid-template-columns:1fr 90px;gap:10px;margin:12px 0;align-items:center}
+.foodrow{
+ display:grid;grid-template-columns:1fr 90px;
+ gap:10px;margin:12px 0;align-items:center
+}
 .foodrow small{color:#64756b}
 .stat{background:#f0f6f1;padding:12px;border-radius:9px}
+.stat h3{color:#17613f}
 footer{text-align:center;padding:25px;color:#64756b}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
+small.note{display:block;color:#64756b;line-height:1.5;margin-top:10px}
+.section-tag{
+ display:inline-block;background:#e8f5ec;
+ color:#17613f;padding:5px 10px;
+ border-radius:20px;font-size:12px;font-weight:bold;
+ margin-bottom:10px
+}
+hr{border:0;border-top:1px solid #e5ebe6;margin:18px 0}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+ header h1{font-size:23px}
+ .card{padding:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>🌿 Assam Fit & Nutrition</h1>
-<p>Your personal fitness and Assamese food calculator. Created By Bidyut Kalita</p>
+<p>Your personal fitness and Assamese food calculator</p>
+<p>Created by YOUR NAME</p>
 </header>
 
 <main>
 
+<!-- PERSONAL INFORMATION -->
 <section class="card">
 <h2>👤 Personal Information</h2>
 <div class="grid">
-<div><label>Age (years)</label><input id="age" type="number" value="25" min="18"></div>
-<div><label>Gender</label>
-<select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
-<div><label>Weight (kg)</label><input id="weight" type="number" value="65" min="1"></div>
-<div><label>Height (cm)</label><input id="height" type="number" value="170" min="1"></div>
-<div><label>Activity level</label>
+<div>
+<label>Age (years)</label>
+<input id="age" type="number" value="25" min="18" max="100">
+</div>
+<div>
+<label>Gender</label>
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div>
+<label>Weight (kg)</label>
+<input id="weight" type="number" value="65" min="1">
+</div>
+<div>
+<label>Height (cm)</label>
+<input id="height" type="number" value="170" min="1">
+</div>
+<div>
+<label>Activity level</label>
 <select id="activity">
 <option value="1.2">No exercise</option>
 <option value="1.375" selected>Light exercise</option>
 <option value="1.55">Moderate exercise</option>
 <option value="1.725">Very active</option>
 <option value="1.9">Extra active</option>
-</select></div>
-<div><label>Fitness goal</label>
+</select>
+</div>
+<div>
+<label>Fitness goal</label>
 <select id="goal">
 <option value="maintain">Maintain weight</option>
 <option value="lose">Lose weight</option>
 <option value="gain">Gain weight</option>
-</select></div>
+</select>
+</div>
 </div>
 <button onclick="calculate()">Calculate my calories</button>
 <div id="profileResult" class="result" hidden></div>
 </section>
 
+<!-- EXERCISE CALCULATOR -->
 <section class="card">
 <h2>🏃 Exercise Calculator</h2>
 <label>Exercise type</label>
@@ -84,12 +151,13 @@ footer{text-align:center;padding:25px;color:#64756b}
 <div id="exerciseResult" class="result" hidden></div>
 </section>
 
+<!-- ASSAMESE FOOD CALCULATOR -->
 <section class="card">
 <h2>🍚 Assamese Food Calculator</h2>
 <p>Select food and enter the number of servings.</p>
 <div id="foodList"></div>
 <div class="result">
-Total food calories
+<b>Total food calories</b>
 <div class="big" id="foodTotal">0 kcal</div>
 Protein: <b id="protein">0 g</b><br>
 Carbohydrates: <b id="carbs">0 g</b><br>
@@ -97,6 +165,7 @@ Fat: <b id="fat">0 g</b>
 </div>
 </section>
 
+<!-- DAILY SUMMARY -->
 <section class="card">
 <h2>📊 Daily Fitness Summary</h2>
 <div class="grid">
@@ -107,11 +176,169 @@ Fat: <b id="fat">0 g</b>
 </div>
 </section>
 
-</main>
-<footer>Assam Fit & Nutrition · Eat healthy, stay active 🌿 Developed with ❤️ by Bidyut Kalita
-  </footer>
+<!-- 1 BMI CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 01</span>
+<h2>⚖️ BMI Calculator</h2>
+<p>Calculate your Body Mass Index using your weight and height.</p>
+<div class="grid">
+<div>
+<label>Weight (kg)</label>
+<input id="bmiWeight" type="number" value="65" min="1">
+</div>
+<div>
+<label>Height (cm)</label>
+<input id="bmiHeight" type="number" value="170" min="1">
+</div>
+</div>
+<button onclick="calculateBMI()">Calculate BMI</button>
+<div id="bmiResult" class="result" hidden></div>
+<small class="note">Adult BMI categories are general screening ranges, not a medical diagnosis. Different cut-offs may apply to some populations.</small>
+</section>
 
-<script>
+<!-- 2 WATER CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 02</span>
+<h2>💧 Daily Water Intake Calculator</h2>
+<p>Estimate your daily fluid needs.</p>
+<div class="grid">
+<div>
+<label>Weight (kg)</label>
+<input id="waterWeight" type="number" value="65" min="1">
+</div>
+<div>
+<label>Exercise duration (minutes)</label>
+<input id="waterExercise" type="number" value="30" min="0">
+</div>
+</div>
+<button onclick="calculateWater()">Calculate water intake</button>
+<div id="waterResult" class="result" hidden></div>
+<small class="note">This is a general estimate, not a fixed prescription. Fluid needs change with weather, sweating, diet and health conditions. Food and other drinks also contribute to hydration.</small>
+</section>
+
+<!-- 3 PROTEIN CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 03</span>
+<h2>🥚 Daily Protein Calculator</h2>
+<p>Estimate your daily protein requirement.</p>
+<div class="grid">
+<div>
+<label>Weight (kg)</label>
+<input id="proteinWeight" type="number" value="65" min="1">
+</div>
+<div>
+<label>Fitness goal</label>
+<select id="proteinGoal">
+<option value="0.8">General health</option>
+<option value="1.2">Weight management</option>
+<option value="1.6" selected>Muscle building / active</option>
+<option value="2">Intensive training</option>
+</select>
+</div>
+</div>
+<button onclick="calculateProtein()">Calculate protein</button>
+<div id="proteinResult" class="result" hidden></div>
+<small class="note">Estimates are intended for generally healthy adults. People with kidney disease or other medical conditions should seek individual medical advice.</small>
+</section>
+
+<!-- 4 IDEAL WEIGHT CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 04</span>
+<h2>📏 Healthy Weight Range Calculator</h2>
+<p>Find an approximate weight range based on adult BMI reference values.</p>
+<label>Height (cm)</label>
+<input id="idealHeight" type="number" value="170" min="1">
+<button onclick="calculateIdealWeight()">Calculate weight range</button>
+<div id="idealResult" class="result" hidden></div>
+<small class="note">This is a screening reference range, not a personal ideal-weight prescription. It does not account for muscle mass, age-related changes or individual health.</small>
+</section>
+
+<!-- 5 BODY FAT CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 05</span>
+<h2>📊 Body Fat Calculator</h2>
+<p>Estimate body fat percentage using the circumference method.</p>
+<div class="grid">
+<div>
+<label>Gender</label>
+<select id="fatGender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div>
+<label>Height (cm)</label>
+<input id="fatHeight" type="number" value="170">
+</div>
+<div>
+<label>Waist circumference (cm)</label>
+<input id="fatWaist" type="number" placeholder="e.g. 82">
+</div>
+<div>
+<label>Neck circumference (cm)</label>
+<input id="fatNeck" type="number" placeholder="e.g. 38">
+</div>
+<div id="hipField" style="display:none">
+<label>Hip circumference (cm)</label>
+<input id="fatHip" type="number" placeholder="e.g. 95">
+</div>
+</div>
+<button onclick="calculateBodyFat()">Calculate body fat</button>
+<div id="fatResult" class="result" hidden></div>
+<small class="note">This is a rough estimate using the US Navy circumference formula. It is not a direct measurement and may differ from clinical methods. Measurements should be taken consistently.</small>
+</section>
+
+<!-- 6 SLEEP CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 06</span>
+<h2>😴 Sleep Calculator</h2>
+<p>Plan your bedtime or wake-up time using suggested sleep durations.</p>
+<label>I want to calculate</label>
+<select id="sleepMode" onchange="toggleSleepMode()">
+<option value="wake">Bedtime based on wake-up time</option>
+<option value="bed">Wake-up time based on bedtime</option>
+</select>
+<label style="margin-top:12px" id="sleepTimeLabel">Wake-up time</label>
+<input id="sleepTime" type="time" value="06:00">
+<button onclick="calculateSleep()">Calculate sleep schedule</button>
+<div id="sleepResult" class="result" hidden></div>
+<small class="note">Suggestions include approximately 15 minutes to fall asleep. Most adults should regularly aim for at least 7 hours of sleep. Sleep cycles vary between individuals.</small>
+</section>
+
+<!-- 7 WALKING STEP CALCULATOR -->
+<section class="card">
+<span class="section-tag">NEW CALCULATOR 07</span>
+<h2>🚶 Walking Step Calculator</h2>
+<p>Estimate distance and calories burned from your walking steps.</p>
+<div class="grid">
+<div>
+<label>Number of steps</label>
+<input id="steps" type="number" value="5000" min="0">
+</div>
+<div>
+<label>Weight (kg)</label>
+<input id="stepWeight" type="number" value="65" min="1">
+</div>
+<div>
+<label>Height (cm)</label>
+<input id="stepHeight" type="number" value="170" min="1">
+</div>
+</div>
+<button onclick="calculateSteps()">Calculate walking results</button>
+<div id="stepResult" class="result" hidden></div>
+<small class="note">Distance and calorie values are estimates based on an average stride length and walking energy expenditure.</small>
+</section>
+
+</main>
+
+<footer>
+Assam Fit & Nutrition · Eat healthy, stay active 🌿
+<br><br>
+Developed with ❤️ by YOUR NAME
+<br>
+<small>Nutrition and fitness calculations are estimates and are not medical advice.</small>
+</footer>
+  
 const foods = [
 ["Cooked rice (Bhat)",130,2.7,28,0.3],
 ["Dal",116,9,20,0.4],
@@ -130,104 +357,371 @@ const foods = [
 ["Curd",98,3.5,4.7,5],
 ["Puffed rice (Muri)",115,2,25,0.2],
 ["Omelette",120,7,1,10],
-["Paratha",220,5,30,9]
+["Paratha",220,5,30,9],
+["Duck curry",250,20,3,18],
+["Pitha",180,3,30,5],
+["Ou tenga curry",60,2,10,2],
+["Xaak (leafy greens)",35,3,5,0.5]
 ];
 
 const quantities = {};
 let dailyTarget = 0;
 let exerciseBurn = 0;
 
+const $ = id => document.getElementById(id);
+
+function validNumber(id,min=0,max=10000){
+ const v = Number($(id).value);
+ return Number.isFinite(v) && v>min && v<=max ? v : null;
+}
+
+function showResult(id,html){
+ $(id).innerHTML=html;
+ $(id).hidden=false;
+}
+
 function renderFoods(){
-const list=document.getElementById("foodList");
-foods.forEach((f,i)=>{
-const row=document.createElement("div");
-row.className="foodrow";
-const name=document.createElement("div");
-name.innerHTML="<b>"+f[0]+"</b><br><small>"+f[1]+" kcal per serving</small>";
-const input=document.createElement("input");
-input.type="number";
-input.min="0";
-input.step="0.5";
-input.placeholder="0";
-input.setAttribute("aria-label",f[0]+" servings");
-input.addEventListener("input",()=>{
-quantities[i]=Math.max(0,Number(input.value)||0);
-updateFood();
-});
-row.append(name,input);
-list.appendChild(row);
-});
+ const list=$("foodList");
+ foods.forEach((f,i)=>{
+  const row=document.createElement("div");
+  row.className="foodrow";
+
+  const name=document.createElement("div");
+  const strong=document.createElement("b");
+  strong.textContent=f[0];
+
+  const small=document.createElement("small");
+  small.textContent=f[1]+" kcal per serving";
+
+  name.append(strong,document.createElement("br"),small);
+
+  const input=document.createElement("input");
+  input.type="number";
+  input.min="0";
+  input.step="0.5";
+  input.placeholder="0";
+  input.setAttribute("aria-label",f[0]+" servings");
+
+  input.addEventListener("input",()=>{
+   quantities[i]=Math.max(0,Number(input.value)||0);
+   updateFood();
+  });
+
+  row.append(name,input);
+  list.appendChild(row);
+ });
 }
 
 function updateFood(){
-let kcal=0,p=0,c=0,fat=0;
-foods.forEach((f,i)=>{
-let q=quantities[i]||0;
-kcal+=f[1]*q;p+=f[2]*q;c+=f[3]*q;fat+=f[4]*q;
-});
-document.getElementById("foodTotal").textContent=Math.round(kcal)+" kcal";
-document.getElementById("protein").textContent=p.toFixed(1)+" g";
-document.getElementById("carbs").textContent=c.toFixed(1)+" g";
-document.getElementById("fat").textContent=fat.toFixed(1)+" g";
-document.getElementById("consumed").textContent=Math.round(kcal)+" kcal";
-updateRemaining(kcal);
+ let kcal=0,p=0,c=0,fat=0;
+
+ foods.forEach((f,i)=>{
+  const q=quantities[i]||0;
+  kcal+=f[1]*q;
+  p+=f[2]*q;
+  c+=f[3]*q;
+  fat+=f[4]*q;
+ });
+
+ $("foodTotal").textContent=Math.round(kcal)+" kcal";
+ $("protein").textContent=p.toFixed(1)+" g";
+ $("carbs").textContent=c.toFixed(1)+" g";
+ $("fat").textContent=fat.toFixed(1)+" g";
+ $("consumed").textContent=Math.round(kcal)+" kcal";
+
+ updateRemaining();
 }
 
+function updateRemaining(){
+ $("remaining").textContent=dailyTarget
+ ? Math.round(dailyTarget-foods.reduce((s,f,i)=>s+f[1]*(quantities[i]||0),0)+exerciseBurn)+" kcal"
+ : "-";
+}
+
+// PERSONAL CALORIE CALCULATOR
 function calculate(){
-let age=Number(document.getElementById("age").value);
-let w=Number(document.getElementById("weight").value);
-let h=Number(document.getElementById("height").value);
-let gender=document.getElementById("gender").value;
-let activity=Number(document.getElementById("activity").value);
-let goal=document.getElementById("goal").value;
+ const age=validNumber("age",17,100);
+ const w=validNumber("weight",0,500);
+ const h=validNumber("height",0,250);
 
-if(!age||age<18||age>100||!w||w<=0||!h||h<=0||h>250){
-alert("Enter valid details. This version is intended for adults aged 18–100.");
-return;
+ if(!age||!w||!h){
+  alert("Enter valid age, weight and height.");
+  return;
+ }
+
+ const gender=$("gender").value;
+ const activity=Number($("activity").value);
+ const goal=$("goal").value;
+
+ const bmr=10*w+6.25*h-5*age+(gender==="male"?5:-161);
+ const maintenance=bmr*activity;
+
+ dailyTarget=Math.round(
+  maintenance+(goal==="lose"?-300:goal==="gain"?250:0)
+ );
+
+ const bmi=w/((h/100)**2);
+
+ showResult("profileResult",`
+  <h3>Your Results</h3>
+  <div class="big">${dailyTarget} kcal/day</div>
+  Daily calorie target<br><br>
+  BMR: <b>${Math.round(bmr)} kcal</b><br>
+  Maintenance: <b>${Math.round(maintenance)} kcal</b><br>
+  BMI: <b>${bmi.toFixed(1)}</b><br>
+  <small>BMI is a screening measure, not a diagnosis.</small>
+ `);
+
+ $("target").textContent=dailyTarget+" kcal";
+ updateRemaining();
 }
 
-let bmr=10*w+6.25*h-5*age+(gender==="male"?5:-161);
-let maintenance=bmr*activity;
-dailyTarget=Math.round(maintenance+(goal==="lose"?-300:goal==="gain"?250:0));
-let bmi=w/((h/100)**2);
-
-document.getElementById("profileResult").hidden=false;
-document.getElementById("profileResult").innerHTML=`
-<h3>Your results</h3>
-<div class="big">${dailyTarget} kcal/day</div>
-Daily calorie target<br><br>
-BMR: <b>${Math.round(bmr)} kcal</b><br>
-Maintenance: <b>${Math.round(maintenance)} kcal</b><br>
-BMI: <b>${bmi.toFixed(1)}</b><br>
-<small>BMI is a screening measure, not a diagnosis.</small>`;
-document.getElementById("target").textContent=dailyTarget+" kcal";
-updateFood();
-}
-
+// EXERCISE CALCULATOR
 function calculateExercise(){
-let w=Number(document.getElementById("weight").value);
-let met=Number(document.getElementById("exercise").value);
-let mins=Number(document.getElementById("duration").value);
-if(!w||w<=0||!mins||mins<=0||mins>600){
-alert("Enter valid weight and exercise duration.");
-return;
-}
-exerciseBurn=Math.round(met*3.5*w/200*mins);
-document.getElementById("exerciseResult").hidden=false;
-document.getElementById("exerciseResult").innerHTML=
-`Estimated calories burned <div class="big">${exerciseBurn} kcal</div>`;
-document.getElementById("burned").textContent=exerciseBurn+" kcal";
-updateRemaining();
+ const w=validNumber("weight",0,500);
+ const mins=validNumber("duration",0,600);
+
+ if(!w||!mins){
+  alert("Enter valid weight and exercise duration.");
+  return;
+ }
+
+ const met=Number($("exercise").value);
+ exerciseBurn=Math.round(met*3.5*w/200*mins);
+
+ showResult("exerciseResult",`
+  Estimated calories burned
+  <div class="big">${exerciseBurn} kcal</div>
+ `);
+
+ $("burned").textContent=exerciseBurn+" kcal";
+ updateRemaining();
 }
 
-function updateRemaining(kcal){
-let food=0;
-foods.forEach((f,i)=>food+=f[1]*(quantities[i]||0));
-document.getElementById("remaining").textContent=
-dailyTarget?Math.round(dailyTarget-food+exerciseBurn)+" kcal":"-";
+// BMI CALCULATOR
+function calculateBMI(){
+ const w=validNumber("bmiWeight",0,500);
+ const h=validNumber("bmiHeight",0,250);
+
+ if(!w||!h){
+  alert("Enter valid weight and height.");
+  return;
+ }
+
+ const bmi=w/((h/100)**2);
+
+ let category;
+ if(bmi<18.5) category="Underweight";
+ else if(bmi<25) category="Healthy weight";
+ else if(bmi<30) category="Overweight";
+ else category="Obesity";
+
+ showResult("bmiResult",`
+  Your BMI
+  <div class="big">${bmi.toFixed(1)}</div>
+  Category: <b>${category}</b>
+  <hr>
+  <small>
+  Adult reference ranges:<br>
+  Below 18.5: Underweight<br>
+  18.5–24.9: Healthy weight<br>
+  25–29.9: Overweight<br>
+  30 or above: Obesity
+  </small>
+ `);
 }
 
+// WATER CALCULATOR
+function calculateWater(){
+ const w=validNumber("waterWeight",0,500);
+ const mins=validNumber("waterExercise",-1,600);
+
+ if(!w||mins===null){
+  alert("Enter valid weight and exercise duration.");
+  return;
+ }
+
+ const ml=w*35+Math.min(mins,180)*12;
+ const litres=ml/1000;
+
+ showResult("waterResult",`
+  Estimated daily fluid intake
+  <div class="big">${litres.toFixed(2)} litres</div>
+  Approximately ${Math.round(ml)} ml per day.
+  <br><br>
+  <small>Actual needs depend on climate, activity, diet and health.</small>
+ `);
+}
+
+// PROTEIN CALCULATOR
+function calculateProtein(){
+ const w=validNumber("proteinWeight",0,500);
+
+ if(!w){
+  alert("Enter valid weight.");
+  return;
+ }
+
+ const rate=Number($("proteinGoal").value);
+ const protein=w*rate;
+
+ showResult("proteinResult",`
+  Estimated daily protein
+  <div class="big">${Math.round(protein)} g</div>
+  Calculation: ${w} kg × ${rate} g/kg
+  <br><br>
+  <small>Spread protein across meals for convenience.</small>
+ `);
+}
+
+// HEALTHY WEIGHT RANGE
+function calculateIdealWeight(){
+ const h=validNumber("idealHeight",0,250);
+
+ if(!h){
+  alert("Enter valid height.");
+  return;
+ }
+
+ const hm=h/100;
+ const min=18.5*hm*hm;
+ const max=24.9*hm*hm;
+
+ showResult("idealResult",`
+  Approximate healthy weight range
+  <div class="big">${min.toFixed(1)} – ${max.toFixed(1)} kg</div>
+  Based on adult BMI reference values.
+ `);
+}
+
+// BODY FAT CALCULATOR
+$("fatGender").addEventListener("change",()=>{
+ $("hipField").style.display=
+  $("fatGender").value==="female"?"block":"none";
+});
+
+function calculateBodyFat(){
+ const gender=$("fatGender").value;
+ const height=validNumber("fatHeight",0,250);
+ const waist=validNumber("fatWaist",0,250);
+ const neck=validNumber("fatNeck",0,100);
+ const hip=gender==="female"?validNumber("fatHip",0,250):null;
+
+ if(!height||!waist||!neck||
+    (gender==="female"&&!hip)){
+  alert("Enter all required body measurements.");
+  return;
+ }
+
+ if(waist<=neck||(gender==="female"&&waist+hip<=neck)){
+  alert("Please check your circumference measurements.");
+  return;
+ }
+
+ const h=height/2.54;
+ const w=waist/2.54;
+ const n=neck/2.54;
+ const p=hip/2.54;
+
+ let fat;
+
+ if(gender==="male"){
+  fat=86.010*Math.log10(w-n)
+      -70.041*Math.log10(h)+36.76;
+ }else{
+  fat=163.205*Math.log10(w+p-n)
+      -97.684*Math.log10(h)-78.387;
+ }
+
+ if(!Number.isFinite(fat)||fat<2||fat>70){
+  alert("Measurements produced an unreliable estimate. Please check them.");
+  return;
+ }
+
+ showResult("fatResult",`
+  Estimated body fat
+  <div class="big">${fat.toFixed(1)}%</div>
+  This is an approximate circumference-based estimate.
+ `);
+}
+
+// SLEEP CALCULATOR
+function toggleSleepMode(){
+ const mode=$("sleepMode").value;
+ $("sleepTimeLabel").textContent=
+  mode==="wake"?"Wake-up time":"Bedtime";
+}
+
+function calculateSleep(){
+ const time=$("sleepTime").value;
+
+ if(!time){
+  alert("Please select a time.");
+  return;
+ }
+
+ const [hours,minutes]=time.split(":").map(Number);
+ const base=hours*60+minutes;
+ const mode=$("sleepMode").value;
+
+ const durations=[9,8,7.5,7];
+
+ let html="<h3>Suggested sleep schedule</h3>";
+
+ durations.forEach(duration=>{
+  const sleepMinutes=duration*60+15;
+  let result;
+
+  if(mode==="wake"){
+   result=(base-sleepMinutes+1440)%1440;
+  }else{
+   result=(base+sleepMinutes)%1440;
+  }
+
+  const hh=String(Math.floor(result/60)).padStart(2,"0");
+  const mm=String(result%60).padStart(2,"0");
+
+  html+=`
+   <p>
+    <b>${hh}:${mm}</b> —
+    ${duration} hours of sleep
+   </p>
+  `;
+ });
+
+ html+="<small>Includes approximately 15 minutes to fall asleep.</small>";
+
+ showResult("sleepResult",html);
+}
+
+// WALKING STEP CALCULATOR
+function calculateSteps(){
+ const steps=validNumber("steps",-1,100000);
+ const weight=validNumber("stepWeight",0,500);
+ const height=validNumber("stepHeight",0,250);
+
+ if(steps===null||!weight||!height){
+  alert("Enter valid steps, weight and height.");
+  return;
+ }
+
+ const stride=height*0.413;
+ const distance=(steps*stride)/100000;
+ const calories=distance*weight*0.5;
+
+ showResult("stepResult",`
+  <h3>Your walking results</h3>
+  <div class="big">${distance.toFixed(2)} km</div>
+  Estimated walking distance
+  <hr>
+  Steps: <b>${Math.round(steps).toLocaleString()}</b><br>
+  Estimated stride length: <b>${stride.toFixed(1)} cm</b><br>
+  Estimated calories burned: <b>${Math.round(calories)} kcal</b>
+ `);
+}
+
+// INITIALIZE FOOD LIST
 renderFoods();
-</script>
+
 </body>
 </html>
