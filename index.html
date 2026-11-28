@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assam Fit & Nutrition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#18352a}
+header{background:#145c3c;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0}
+header p{margin-bottom:0}
+main{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
+h2{font-size:20px;color:#17613f}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+label{font-size:14px;font-weight:bold;display:block;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:8px;font-size:15px;background:white}
+button{background:#17613f;color:white;border:0;padding:13px 18px;border-radius:9px;cursor:pointer;font-weight:bold;width:100%;margin-top:14px}
+button:hover{background:#10462e}
+.result{background:#e8f5ec;padding:15px;border-radius:10px;margin-top:15px}
+.big{font-size:28px;font-weight:bold;color:#17613f}
+.foodrow{display:grid;grid-template-columns:1fr 90px;gap:10px;margin:12px 0;align-items:center}
+.foodrow small{color:#64756b}
+.stat{background:#f0f6f1;padding:12px;border-radius:9px}
+footer{text-align:center;padding:25px;color:#64756b}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌿 Assam Fit & Nutrition</h1>
+<p>Your personal fitness and Assamese food calculator</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>👤 Personal Information</h2>
+<div class="grid">
+<div><label>Age (years)</label><input id="age" type="number" value="25" min="18"></div>
+<div><label>Gender</label>
+<select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+<div><label>Weight (kg)</label><input id="weight" type="number" value="65" min="1"></div>
+<div><label>Height (cm)</label><input id="height" type="number" value="170" min="1"></div>
+<div><label>Activity level</label>
+<select id="activity">
+<option value="1.2">No exercise</option>
+<option value="1.375" selected>Light exercise</option>
+<option value="1.55">Moderate exercise</option>
+<option value="1.725">Very active</option>
+<option value="1.9">Extra active</option>
+</select></div>
+<div><label>Fitness goal</label>
+<select id="goal">
+<option value="maintain">Maintain weight</option>
+<option value="lose">Lose weight</option>
+<option value="gain">Gain weight</option>
+</select></div>
+</div>
+<button onclick="calculate()">Calculate my calories</button>
+<div id="profileResult" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2>🏃 Exercise Calculator</h2>
+<label>Exercise type</label>
+<select id="exercise">
+<option value="3.5">Walking</option>
+<option value="8">Running</option>
+<option value="7.5">Cycling</option>
+<option value="5">Weight training</option>
+<option value="3">Yoga</option>
+<option value="7">Swimming</option>
+<option value="6">Badminton</option>
+<option value="7">Football</option>
+<option value="6">Dancing</option>
+</select>
+<label style="margin-top:12px">Exercise duration (minutes)</label>
+<input id="duration" type="number" value="30" min="1">
+<button onclick="calculateExercise()">Calculate calories burned</button>
+<div id="exerciseResult" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2>🍚 Assamese Food Calculator</h2>
+<p>Select food and enter the number of servings.</p>
+<div id="foodList"></div>
+<div class="result">
+Total food calories
+<div class="big" id="foodTotal">0 kcal</div>
+Protein: <b id="protein">0 g</b><br>
+Carbohydrates: <b id="carbs">0 g</b><br>
+Fat: <b id="fat">0 g</b>
+</div>
+</section>
+
+<section class="card">
+<h2>📊 Daily Fitness Summary</h2>
+<div class="grid">
+<div class="stat">Daily calorie target<h3 id="target">Calculate first</h3></div>
+<div class="stat">Food consumed<h3 id="consumed">0 kcal</h3></div>
+<div class="stat">Exercise burned<h3 id="burned">0 kcal</h3></div>
+<div class="stat">Remaining calories<h3 id="remaining">-</h3></div>
+</div>
+</section>
+
+</main>
+<footer>Assam Fit & Nutrition · Eat healthy, stay active 🌿</footer>
+
+<script>
+const foods = [
+["Cooked rice (Bhat)",130,2.7,28,0.3],
+["Dal",116,9,20,0.4],
+["Masor tenga",110,12,4,5],
+["Fish curry",140,15,3,7],
+["Fish fry",220,20,2,14],
+["Boiled egg",78,6.3,0.6,5.3],
+["Chicken curry",190,24,3,9],
+["Pork curry",300,20,2,24],
+["Aloo pitika",150,2,25,5],
+["Mixed vegetables",70,3,12,2],
+["Khar",45,2,5,2],
+["Roti",110,3.5,22,1],
+["Banana",105,1.3,27,0.4],
+["Milk (100ml)",61,3.2,4.8,3.3],
+["Curd",98,3.5,4.7,5],
+["Puffed rice (Muri)",115,2,25,0.2],
+["Omelette",120,7,1,10],
+["Paratha",220,5,30,9]
+];
+
+const quantities = {};
+let dailyTarget = 0;
+let exerciseBurn = 0;
+
+function renderFoods(){
+const list=document.getElementById("foodList");
+foods.forEach((f,i)=>{
+const row=document.createElement("div");
+row.className="foodrow";
+const name=document.createElement("div");
+name.innerHTML="<b>"+f[0]+"</b><br><small>"+f[1]+" kcal per serving</small>";
+const input=document.createElement("input");
+input.type="number";
+input.min="0";
+input.step="0.5";
+input.placeholder="0";
+input.setAttribute("aria-label",f[0]+" servings");
+input.addEventListener("input",()=>{
+quantities[i]=Math.max(0,Number(input.value)||0);
+updateFood();
+});
+row.append(name,input);
+list.appendChild(row);
+});
+}
+
+function updateFood(){
+let kcal=0,p=0,c=0,fat=0;
+foods.forEach((f,i)=>{
+let q=quantities[i]||0;
+kcal+=f[1]*q;p+=f[2]*q;c+=f[3]*q;fat+=f[4]*q;
+});
+document.getElementById("foodTotal").textContent=Math.round(kcal)+" kcal";
+document.getElementById("protein").textContent=p.toFixed(1)+" g";
+document.getElementById("carbs").textContent=c.toFixed(1)+" g";
+document.getElementById("fat").textContent=fat.toFixed(1)+" g";
+document.getElementById("consumed").textContent=Math.round(kcal)+" kcal";
+updateRemaining(kcal);
+}
+
+function calculate(){
+let age=Number(document.getElementById("age").value);
+let w=Number(document.getElementById("weight").value);
+let h=Number(document.getElementById("height").value);
+let gender=document.getElementById("gender").value;
+let activity=Number(document.getElementById("activity").value);
+let goal=document.getElementById("goal").value;
+
+if(!age||age<18||age>100||!w||w<=0||!h||h<=0||h>250){
+alert("Enter valid details. This version is intended for adults aged 18–100.");
+return;
+}
+
+let bmr=10*w+6.25*h-5*age+(gender==="male"?5:-161);
+let maintenance=bmr*activity;
+dailyTarget=Math.round(maintenance+(goal==="lose"?-300:goal==="gain"?250:0));
+let bmi=w/((h/100)**2);
+
+document.getElementById("profileResult").hidden=false;
+document.getElementById("profileResult").innerHTML=`
+<h3>Your results</h3>
+<div class="big">${dailyTarget} kcal/day</div>
+Daily calorie target<br><br>
+BMR: <b>${Math.round(bmr)} kcal</b><br>
+Maintenance: <b>${Math.round(maintenance)} kcal</b><br>
+BMI: <b>${bmi.toFixed(1)}</b><br>
+<small>BMI is a screening measure, not a diagnosis.</small>`;
+document.getElementById("target").textContent=dailyTarget+" kcal";
+updateFood();
+}
+
+function calculateExercise(){
+let w=Number(document.getElementById("weight").value);
+let met=Number(document.getElementById("exercise").value);
+let mins=Number(document.getElementById("duration").value);
+if(!w||w<=0||!mins||mins<=0||mins>600){
+alert("Enter valid weight and exercise duration.");
+return;
+}
+exerciseBurn=Math.round(met*3.5*w/200*mins);
+document.getElementById("exerciseResult").hidden=false;
+document.getElementById("exerciseResult").innerHTML=
+`Estimated calories burned <div class="big">${exerciseBurn} kcal</div>`;
+document.getElementById("burned").textContent=exerciseBurn+" kcal";
+updateRemaining();
+}
+
+function updateRemaining(kcal){
+let food=0;
+foods.forEach((f,i)=>food+=f[1]*(quantities[i]||0));
+document.getElementById("remaining").textContent=
+dailyTarget?Math.round(dailyTarget-food+exerciseBurn)+" kcal":"-";
+}
+
+renderFoods();
+</script>
+</body>
+</html>
