@@ -1,32 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assam Fit & Nutrition | BIDYUTSCREATIONS</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#18352a}
-header{background:#145c3c;color:white;padding:25px 16px;text-align:center}
-header h1{margin:0}
-header p{margin-bottom:12px}
-.language-box{max-width:230px;margin:15px auto 0;text-align:left}
+header{background:#145c3c;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0} header p{margin:8px 0 14px}
+.language-box{max-width:240px;margin:auto;text-align:left}
 .language-box label{color:white}
-.language-box select{width:100%;padding:10px;border-radius:8px;border:0;font-size:15px}
-main{max-width:850px;margin:20px auto;padding:12px}
+main{max-width:900px;margin:20px auto;padding:12px}
 .card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
-h2{font-size:20px;color:#17613f}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+h2{font-size:20px;color:#17613f;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{font-size:14px;font-weight:bold;display:block;margin-bottom:6px}
-input,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:8px;font-size:15px;background:white}
+input,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:8px;font-size:15px;background:white;color:#18352a}
 button{background:#17613f;color:white;border:0;padding:13px 18px;border-radius:9px;cursor:pointer;font-weight:bold;width:100%;margin-top:14px}
 button:hover{background:#10462e}
 .result{background:#e8f5ec;padding:15px;border-radius:10px;margin-top:15px}
 .big{font-size:28px;font-weight:bold;color:#17613f}
-.foodrow{display:grid;grid-template-columns:1fr 90px;gap:10px;margin:12px 0;align-items:center}
-.foodrow small{color:#64756b}
+.food-item{border:1px solid #e0e9e2;border-radius:11px;padding:13px;margin:12px 0}
+.food-top{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:end}
+.food-name{font-weight:bold}
+.food-meta{font-size:12px;color:#64756b;margin-top:4px}
+.food-details{margin-top:12px;padding-top:10px;border-top:1px solid #e4ece6}
+.food-details summary{cursor:pointer;color:#17613f;font-weight:bold;font-size:13px}
+.nutrient-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.nutrient{background:#f5f8f5;padding:8px;border-radius:7px;font-size:12px}
+.nutrient b{display:block;margin-top:3px}
+.hint{font-size:13px;color:#52675b;line-height:1.5}
 .stat{background:#f0f6f1;padding:12px;border-radius:9px}
 footer{text-align:center;padding:25px;color:#64756b}
 .site-footer{margin-top:35px;padding:30px 15px;text-align:center;background:#eaf3f0;color:#176b45;border-top:1px solid #d5e7dc;line-height:1.8}
@@ -36,479 +40,223 @@ footer{text-align:center;padding:25px;color:#64756b}
 .site-footer h3{font-size:16px;margin:8px 0;color:#176b45}
 .site-footer p{margin:5px 0;font-size:13px}
 .site-footer .copyright{margin-top:15px;font-size:12px;font-weight:600}
-.footer-notice{display:block;max-width:600px;margin:10px auto 0;color:#718078;font-size:10px;line-height:1.6}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
+.footer-notice{display:block;max-width:650px;margin:10px auto 0;color:#718078;font-size:10px;line-height:1.6}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.food-top{grid-template-columns:minmax(0,1fr) 100px}.nutrient-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>🌿 Assam Fit & Nutrition</h1>
-<p data-i18n="subtitle">Your personal fitness and Assamese food calculator.</p>
-
+<p data-i18n="subtitle">Your personal fitness and Assamese food nutrition calculator.</p>
 <div class="language-box">
-<label for="language" data-i18n="languageLabel">Choose Language</label>
+<label for="language" data-i18n="language">Choose language</label>
 <select id="language" onchange="changeLanguage(this.value)">
-<option value="en">English</option>
-<option value="as">অসমীয়া</option>
-<option value="hi">हिन्दी</option>
+<option value="en">English</option><option value="as">অসমীয়া</option><option value="hi">हिन्दी</option>
 </select>
 </div>
 </header>
 
 <main>
-
 <section class="card">
 <h2 data-i18n="personal">👤 Personal Information</h2>
-
 <div class="grid">
-<div>
-<label data-i18n="ageLabel">Age (years)</label>
-<input id="age" type="number" value="25" min="18">
+<div><label data-i18n="age">Age (years)</label><input id="age" type="number" value="25" min="18" max="100"></div>
+<div><label data-i18n="gender">Gender</label><select id="gender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></div>
+<div><label data-i18n="weight">Weight (kg)</label><input id="weight" type="number" value="65" min="1"></div>
+<div><label data-i18n="height">Height (cm)</label><input id="height" type="number" value="170" min="1"></div>
+<div><label data-i18n="activity">Activity level</label><select id="activity">
+<option value="1.2" data-i18n="act1">No exercise</option><option value="1.375" selected data-i18n="act2">Light exercise</option><option value="1.55" data-i18n="act3">Moderate exercise</option><option value="1.725" data-i18n="act4">Very active</option><option value="1.9" data-i18n="act5">Extra active</option>
+</select></div>
+<div><label data-i18n="goal">Fitness goal</label><select id="goal"><option value="maintain" data-i18n="maintain">Maintain weight</option><option value="lose" data-i18n="lose">Lose weight</option><option value="gain" data-i18n="gain">Gain weight</option></select></div>
 </div>
-
-<div>
-<label data-i18n="genderLabel">Gender</label>
-<select id="gender">
-<option value="male" data-i18n="male">Male</option>
-<option value="female" data-i18n="female">Female</option>
-</select>
-</div>
-
-<div>
-<label data-i18n="weightLabel">Weight (kg)</label>
-<input id="weight" type="number" value="65" min="1">
-</div>
-
-<div>
-<label data-i18n="heightLabel">Height (cm)</label>
-<input id="height" type="number" value="170" min="1">
-</div>
-
-<div>
-<label data-i18n="activityLabel">Activity level</label>
-<select id="activity">
-<option value="1.2" data-i18n="activity1">No exercise</option>
-<option value="1.375" selected data-i18n="activity2">Light exercise</option>
-<option value="1.55" data-i18n="activity3">Moderate exercise</option>
-<option value="1.725" data-i18n="activity4">Very active</option>
-<option value="1.9" data-i18n="activity5">Extra active</option>
-</select>
-</div>
-
-<div>
-<label data-i18n="goalLabel">Fitness goal</label>
-<select id="goal">
-<option value="maintain" data-i18n="maintain">Maintain weight</option>
-<option value="lose" data-i18n="lose">Lose weight</option>
-<option value="gain" data-i18n="gain">Gain weight</option>
-</select>
-</div>
-</div>
-
-<button onclick="calculate()" data-i18n="calculateCalories">Calculate my calories</button>
+<button onclick="calculate()" data-i18n="calcCalories">Calculate my calories</button>
 <div id="profileResult" class="result" hidden></div>
 </section>
 
 <section class="card">
 <h2 data-i18n="exerciseTitle">🏃 Exercise Calculator</h2>
-
 <label data-i18n="exerciseType">Exercise type</label>
 <select id="exercise">
-<option value="3.5" data-i18n="walking">Walking</option>
-<option value="8" data-i18n="running">Running</option>
-<option value="7.5" data-i18n="cycling">Cycling</option>
-<option value="5" data-i18n="weights">Weight training</option>
-<option value="3" data-i18n="yoga">Yoga</option>
-<option value="7" data-i18n="swimming">Swimming</option>
-<option value="6" data-i18n="badminton">Badminton</option>
-<option value="7" data-i18n="football">Football</option>
-<option value="6" data-i18n="dancing">Dancing</option>
+<option value="3.5" data-i18n="walking">Walking</option><option value="8" data-i18n="running">Running</option><option value="7.5" data-i18n="cycling">Cycling</option><option value="5" data-i18n="weights">Weight training</option><option value="3" data-i18n="yoga">Yoga</option><option value="7" data-i18n="swimming">Swimming</option><option value="6" data-i18n="badminton">Badminton</option><option value="7" data-i18n="football">Football</option><option value="6" data-i18n="dancing">Dancing</option>
 </select>
-
-<label style="margin-top:12px" data-i18n="durationLabel">Exercise duration (minutes)</label>
+<label style="margin-top:12px" data-i18n="duration">Exercise duration (minutes)</label>
 <input id="duration" type="number" value="30" min="1">
-
-<button onclick="calculateExercise()" data-i18n="calculateBurned">Calculate calories burned</button>
+<button onclick="calculateExercise()" data-i18n="calcBurn">Calculate calories burned</button>
 <div id="exerciseResult" class="result" hidden></div>
 </section>
 
 <section class="card">
-<h2 data-i18n="foodTitle">🍚 Assamese Food Calculator</h2>
-<p data-i18n="foodDescription">Select food and enter the number of servings.</p>
-
+<h2 data-i18n="foodTitle">🍚 Assamese Food Nutrition Calculator</h2>
+<p data-i18n="foodIntro">Choose a food and enter the amount you actually eat in grams.</p>
+<div class="hint" data-i18n="foodHint">Enter the edible cooked weight for cooked dishes. For example, enter 150 if your portion weighs 150 grams. Values are estimates per 100 g and scale automatically.</div>
 <div id="foodList"></div>
-
 <div class="result">
-<span data-i18n="totalCalories">Total food calories</span>
+<strong data-i18n="totalForSelected">Total nutrition for all entered foods</strong>
 <div class="big" id="foodTotal">0 kcal</div>
-<span data-i18n="protein">Protein</span>: <b id="protein">0 g</b><br>
-<span data-i18n="carbs">Carbohydrates</span>: <b id="carbs">0 g</b><br>
-<span data-i18n="fat">Fat</span>: <b id="fat">0 g</b>
+<div class="grid">
+<div><span data-i18n="protein">Protein</span>: <b id="protein">0 g</b></div>
+<div><span data-i18n="carbs">Carbohydrates</span>: <b id="carbs">0 g</b></div>
+<div><span data-i18n="fat">Fat</span>: <b id="fat">0 g</b></div>
+<div><span data-i18n="fibre">Fibre</span>: <b id="fibre">0 g</b></div>
+</div>
+<p class="hint" data-i18n="microHint">Open “Vitamins & minerals” under each food to view available micronutrient estimates for that food.</p>
 </div>
 </section>
 
 <section class="card">
 <h2 data-i18n="summaryTitle">📊 Daily Fitness Summary</h2>
-
 <div class="grid">
-<div class="stat">
-<span data-i18n="dailyTarget">Daily calorie target</span>
-<h3 id="target">Calculate first</h3>
-</div>
-
-<div class="stat">
-<span data-i18n="foodConsumed">Food consumed</span>
-<h3 id="consumed">0 kcal</h3>
-</div>
-
-<div class="stat">
-<span data-i18n="exerciseBurned">Exercise burned</span>
-<h3 id="burned">0 kcal</h3>
-</div>
-
-<div class="stat">
-<span data-i18n="remaining">Remaining calories</span>
-<h3 id="remaining">-</h3>
-</div>
+<div class="stat"><span data-i18n="target">Daily calorie target</span><h3 id="target">Calculate first</h3></div>
+<div class="stat"><span data-i18n="consumed">Food calories consumed</span><h3 id="consumed">0 kcal</h3></div>
+<div class="stat"><span data-i18n="burned">Exercise calories burned</span><h3 id="burned">0 kcal</h3></div>
+<div class="stat"><span data-i18n="remaining">Remaining calories</span><h3 id="remaining">-</h3></div>
 </div>
 </section>
-
 </main>
 
 <footer class="site-footer">
 <div class="footer-brand">BIDYUTSCREATIONS</div>
 <p class="footer-tagline">Create • Inspire • Grow</p>
 <div class="footer-divider"></div>
-
 <h3>Assam Fit &amp; Nutrition</h3>
 <p data-i18n="footerTagline">Eat healthy, stay active 🌿</p>
 <p data-i18n="developed">Developed with ❤️ by Bidyut Kalita</p>
-
-<p class="copyright">
-© <span id="copyright-year"></span>
-Bidyut Kalita. <span data-i18n="rights">All Rights Reserved.</span>
-</p>
-
-<small class="footer-notice" data-i18n="copyrightNotice">
-Original design, branding and content are protected by copyright.
-Third-party materials remain subject to their respective licences.
-</small>
+<p class="copyright">© <span id="copyright-year"></span> Bidyut Kalita. <span data-i18n="rights">All Rights Reserved.</span></p>
+<small class="footer-notice" data-i18n="notice">Original design, branding and content are protected by copyright. Third-party materials remain subject to their respective licences.</small>
 </footer>
 
 <script>
-const translations = {
-en: {
-subtitle:"Your personal fitness and Assamese food calculator.",
-languageLabel:"Choose Language",
-personal:"👤 Personal Information",
-ageLabel:"Age (years)",genderLabel:"Gender",male:"Male",female:"Female",
-weightLabel:"Weight (kg)",heightLabel:"Height (cm)",
-activityLabel:"Activity level",activity1:"No exercise",
-activity2:"Light exercise",activity3:"Moderate exercise",
-activity4:"Very active",activity5:"Extra active",
-goalLabel:"Fitness goal",maintain:"Maintain weight",
-lose:"Lose weight",gain:"Gain weight",
-calculateCalories:"Calculate my calories",
-exerciseTitle:"🏃 Exercise Calculator",exerciseType:"Exercise type",
-walking:"Walking",running:"Running",cycling:"Cycling",
-weights:"Weight training",yoga:"Yoga",swimming:"Swimming",
-badminton:"Badminton",football:"Football",dancing:"Dancing",
-durationLabel:"Exercise duration (minutes)",
-calculateBurned:"Calculate calories burned",
-foodTitle:"🍚 Assamese Food Calculator",
-foodDescription:"Select food and enter the number of servings.",
-totalCalories:"Total food calories",protein:"Protein",
-carbs:"Carbohydrates",fat:"Fat",
-summaryTitle:"📊 Daily Fitness Summary",
-dailyTarget:"Daily calorie target",foodConsumed:"Food consumed",
-exerciseBurned:"Exercise burned",remaining:"Remaining calories",
-calculateFirst:"Calculate first",
-serving:"kcal per serving",yourResults:"Your results",
-dailyCalorieTarget:"Daily calorie target",bmr:"BMR",
-maintenance:"Maintenance",bmi:"BMI",
-bmiNote:"BMI is a screening measure, not a diagnosis.",
-estimatedBurned:"Estimated calories burned",
-validDetails:"Enter valid details. This version is intended for adults aged 18–100.",
-validExercise:"Enter valid weight and exercise duration.",
-footerTagline:"Eat healthy, stay active 🌿",
-developed:"Developed with ❤️ by Bidyut Kalita",
-rights:"All Rights Reserved.",
-copyrightNotice:"Original design, branding and content are protected by copyright. Third-party materials remain subject to their respective licences."
-},
-
-as: {
-subtitle:"আপোনাৰ ব্যক্তিগত ফিটনেছ আৰু অসমীয়া খাদ্য কেলকুলেটৰ।",
-languageLabel:"ভাষা বাছনি কৰক",
-personal:"👤 ব্যক্তিগত তথ্য",
-ageLabel:"বয়স (বছৰ)",genderLabel:"লিংগ",male:"পুৰুষ",female:"মহিলা",
-weightLabel:"ওজন (কেজি)",heightLabel:"উচ্চতা (চে.মি.)",
-activityLabel:"দৈহিক সক্ৰিয়তাৰ স্তৰ",
-activity1:"ব্যায়াম নকৰোঁ",activity2:"পাতলীয়া ব্যায়াম",
-activity3:"মধ্যমীয়া ব্যায়াম",activity4:"অতি সক্ৰিয়",
-activity5:"অত্যধিক সক্ৰিয়",
-goalLabel:"ফিটনেছৰ লক্ষ্য",maintain:"ওজন একে ৰখা",
-lose:"ওজন কমোৱা",gain:"ওজন বৃদ্ধি কৰা",
-calculateCalories:"মোৰ কেলৰি গণনা কৰক",
-exerciseTitle:"🏃 ব্যায়াম কেলকুলেটৰ",exerciseType:"ব্যায়ামৰ প্ৰকাৰ",
-walking:"খোজ কঢ়া",running:"দৌৰা",cycling:"চাইকেল চলোৱা",
-weights:"ওজন তোলা ব্যায়াম",yoga:"যোগাসন",swimming:"সাঁতোৰ",
-badminton:"বেডমিণ্টন",football:"ফুটবল",dancing:"নৃত্য",
-durationLabel:"ব্যায়ামৰ সময় (মিনিট)",
-calculateBurned:"খৰচ হোৱা কেলৰি গণনা কৰক",
-foodTitle:"🍚 অসমীয়া খাদ্য কেলকুলেটৰ",
-foodDescription:"খাদ্য বাছনি কৰি পৰিমাণ লিখক।",
-totalCalories:"মুঠ খাদ্যৰ কেলৰি",protein:"প্ৰ'টিন",
-carbs:"কাৰ্ব'হাইড্ৰেট",fat:"চৰ্বি",
-summaryTitle:"📊 দৈনিক ফিটনেছৰ সাৰাংশ",
-dailyTarget:"দৈনিক কেলৰিৰ লক্ষ্য",foodConsumed:"গ্ৰহণ কৰা খাদ্যৰ কেলৰি",
-exerciseBurned:"ব্যায়ামত খৰচ হোৱা কেলৰি",
-remaining:"অৱশিষ্ট কেলৰি",
-calculateFirst:"প্ৰথমে গণনা কৰক",
-serving:"প্ৰতি পৰিমাণত কেলৰি",yourResults:"আপোনাৰ ফলাফল",
-dailyCalorieTarget:"দৈনিক কেলৰিৰ লক্ষ্য",bmr:"BMR",
-maintenance:"ওজন বজাই ৰখাৰ কেলৰি",bmi:"BMI",
-bmiNote:"BMI হৈছে স্বাস্থ্য পৰীক্ষাৰ এটা সূচক, ৰোগ নিৰ্ণয় নহয়।",
-estimatedBurned:"আনুমানিক খৰচ হোৱা কেলৰি",
-validDetails:"সঠিক তথ্য দিয়ক। এই সংস্কৰণ ১৮–১০০ বছৰ বয়সৰ প্ৰাপ্তবয়স্কৰ বাবে।",
-validExercise:"সঠিক ওজন আৰু ব্যায়ামৰ সময় দিয়ক।",
-footerTagline:"স্বাস্থ্যসন্মত আহাৰ গ্ৰহণ কৰক, সক্ৰিয় হৈ থাকক 🌿",
-developed:"❤️-ৰে নিৰ্মাণ কৰিছে বিদ্যুৎ কলিতাই",
-rights:"সৰ্বস্বত্ব সংৰক্ষিত।",
-copyrightNotice:"মূল ডিজাইন, ব্ৰেণ্ডিং আৰু বিষয়বস্তুৰ স্বত্ব সংৰক্ষিত। তৃতীয় পক্ষৰ সামগ্ৰী নিজ নিজ অনুজ্ঞাপত্ৰৰ অধীনত থাকিব।"
-},
-
-hi: {
-subtitle:"आपका व्यक्तिगत फिटनेस और असमिया भोजन कैलकुलेटर।",
-languageLabel:"भाषा चुनें",
-personal:"👤 व्यक्तिगत जानकारी",
-ageLabel:"आयु (वर्ष)",genderLabel:"लिंग",male:"पुरुष",female:"महिला",
-weightLabel:"वजन (किग्रा)",heightLabel:"ऊंचाई (सेमी)",
-activityLabel:"गतिविधि का स्तर",
-activity1:"कोई व्यायाम नहीं",activity2:"हल्का व्यायाम",
-activity3:"मध्यम व्यायाम",activity4:"बहुत सक्रिय",
-activity5:"अत्यधिक सक्रिय",
-goalLabel:"फिटनेस का लक्ष्य",maintain:"वजन बनाए रखें",
-lose:"वजन कम करें",gain:"वजन बढ़ाएं",
-calculateCalories:"मेरी कैलोरी की गणना करें",
-exerciseTitle:"🏃 व्यायाम कैलकुलेटर",exerciseType:"व्यायाम का प्रकार",
-walking:"पैदल चलना",running:"दौड़ना",cycling:"साइकिल चलाना",
-weights:"वेट ट्रेनिंग",yoga:"योग",swimming:"तैराकी",
-badminton:"बैडमिंटन",football:"फुटबॉल",dancing:"नृत्य",
-durationLabel:"व्यायाम की अवधि (मिनट)",
-calculateBurned:"खर्च हुई कैलोरी की गणना करें",
-foodTitle:"🍚 असमिया भोजन कैलकुलेटर",
-foodDescription:"भोजन चुनें और उसकी मात्रा दर्ज करें।",
-totalCalories:"कुल भोजन कैलोरी",protein:"प्रोटीन",
-carbs:"कार्बोहाइड्रेट",fat:"वसा",
-summaryTitle:"📊 दैनिक फिटनेस सारांश",
-dailyTarget:"दैनिक कैलोरी लक्ष्य",foodConsumed:"ग्रहण की गई कैलोरी",
-exerciseBurned:"व्यायाम से खर्च कैलोरी",
-remaining:"शेष कैलोरी",
-calculateFirst:"पहले गणना करें",
-serving:"प्रति सर्विंग कैलोरी",yourResults:"आपके परिणाम",
-dailyCalorieTarget:"दैनिक कैलोरी लक्ष्य",bmr:"BMR",
-maintenance:"वजन बनाए रखने की कैलोरी",bmi:"BMI",
-bmiNote:"BMI एक प्रारंभिक जांच का माप है, निदान नहीं।",
-estimatedBurned:"अनुमानित खर्च हुई कैलोरी",
-validDetails:"सही जानकारी दर्ज करें। यह संस्करण 18–100 वर्ष के वयस्कों के लिए है।",
-validExercise:"सही वजन और व्यायाम की अवधि दर्ज करें।",
-footerTagline:"स्वस्थ भोजन करें, सक्रिय रहें 🌿",
-developed:"❤️ के साथ विकसित: Bidyut Kalita",
-rights:"सर्वाधिकार सुरक्षित।",
-copyrightNotice:"मूल डिज़ाइन, ब्रांडिंग और सामग्री कॉपीराइट द्वारा संरक्षित हैं। तृतीय-पक्ष सामग्री उनके संबंधित लाइसेंस के अधीन है।"
-}
+const T={
+en:{subtitle:"Your personal fitness and Assamese food nutrition calculator.",language:"Choose language",calculateFirst:"Calculate first",personal:"👤 Personal Information",age:"Age (years)",gender:"Gender",male:"Male",female:"Female",weight:"Weight (kg)",height:"Height (cm)",activity:"Activity level",act1:"No exercise",act2:"Light exercise",act3:"Moderate exercise",act4:"Very active",act5:"Extra active",goal:"Fitness goal",maintain:"Maintain weight",lose:"Lose weight",gain:"Gain weight",calcCalories:"Calculate my calories",exerciseTitle:"🏃 Exercise Calculator",exerciseType:"Exercise type",walking:"Walking",running:"Running",cycling:"Cycling",weights:"Weight training",yoga:"Yoga",swimming:"Swimming",badminton:"Badminton",football:"Football",dancing:"Dancing",duration:"Exercise duration (minutes)",calcBurn:"Calculate calories burned",foodTitle:"🍚 Assamese Food Nutrition Calculator",foodIntro:"Choose a food and enter the amount you actually eat in grams.",foodHint:"Enter the edible cooked weight for cooked dishes. For example, enter 150 if your portion weighs 150 grams. Values are estimates per 100 g and scale automatically.",totalForSelected:"Total nutrition for all entered foods",protein:"Protein",carbs:"Carbohydrates",fat:"Fat",fibre:"Fibre",microHint:"Open “Vitamins & minerals” under each food to view available micronutrient estimates for that food.",summaryTitle:"📊 Daily Fitness Summary",target:"Daily calorie target",consumed:"Food calories consumed",burned:"Exercise calories burned",remaining:"Remaining calories",footerTagline:"Eat healthy, stay active 🌿",developed:"Developed with ❤️ by Bidyut Kalita",rights:"All Rights Reserved.",notice:"Original design, branding and content are protected by copyright. Third-party materials remain subject to their respective licences.",grams:"Amount (grams)",per100:"per 100 g",vitamins:"Vitamins & minerals",calories:"Calories",calculation:"Your results",bmr:"BMR",maintenanceResult:"Maintenance calories",bmi:"BMI",bmiNote:"BMI is a screening measure, not a diagnosis.",estimatedBurn:"Estimated calories burned",invalidProfile:"Enter valid details. This calculator is intended for adults aged 18–100.",invalidExercise:"Enter a valid weight and exercise duration.",notAvailable:"Not available",sourceNote:"Values are approximate. Recipe, ingredients, cooking method and food variety can change nutrition.",rawCooked:"Food state",cooked:"Cooked / prepared",raw:"Raw / dry"},
+as:{subtitle:"আপোনাৰ ব্যক্তিগত ফিটনেছ আৰু অসমীয়া খাদ্যৰ পুষ্টি কেলকুলেটৰ।",language:"ভাষা বাছনি কৰক",calculateFirst:"প্ৰথমে গণনা কৰক",personal:"👤 ব্যক্তিগত তথ্য",age:"বয়স (বছৰ)",gender:"লিংগ",male:"পুৰুষ",female:"মহিলা",weight:"ওজন (কেজি)",height:"উচ্চতা (চে.মি.)",activity:"সক্ৰিয়তাৰ স্তৰ",act1:"ব্যায়াম নকৰোঁ",act2:"পাতলীয়া ব্যায়াম",act3:"মধ্যমীয়া ব্যায়াম",act4:"অতি সক্ৰিয়",act5:"অত্যধিক সক্ৰিয়",goal:"ফিটনেছৰ লক্ষ্য",maintain:"ওজন একে ৰখা",lose:"ওজন কমোৱা",gain:"ওজন বৃদ্ধি কৰা",calcCalories:"মোৰ কেলৰি গণনা কৰক",exerciseTitle:"🏃 ব্যায়াম কেলকুলেটৰ",exerciseType:"ব্যায়ামৰ প্ৰকাৰ",walking:"খোজ কঢ়া",running:"দৌৰা",cycling:"চাইকেল চলোৱা",weights:"ওজন তোলা ব্যায়াম",yoga:"যোগাসন",swimming:"সাঁতোৰ",badminton:"বেডমিণ্টন",football:"ফুটবল",dancing:"নৃত্য",duration:"ব্যায়ামৰ সময় (মিনিট)",calcBurn:"খৰচ হোৱা কেলৰি গণনা কৰক",foodTitle:"🍚 অসমীয়া খাদ্যৰ পুষ্টি কেলকুলেটৰ",foodIntro:"খাদ্য বাছনি কৰি আপুনি খোৱা পৰিমাণ গ্ৰামত লিখক।",foodHint:"ৰন্ধা খাদ্যৰ খোৱাৰ উপযোগী ৰন্ধা ওজন লিখক। উদাহৰণস্বৰূপে, আপোনাৰ পৰিমাণ ১৫০ গ্ৰাম হ’লে ১৫০ লিখক। মানসমূহ প্ৰতি ১০০ গ্ৰামৰ আনুমানিক আৰু সেই অনুসৰি গণনা হ’ব।",totalForSelected:"সকলো বাছনি কৰা খাদ্যৰ মুঠ পুষ্টি",protein:"প্ৰ’টিন",carbs:"কাৰ্ব’হাইড্ৰেট",fat:"চৰ্বি",fibre:"আঁহ",microHint:"প্ৰতিটো খাদ্যৰ তলৰ “ভিটামিন আৰু খনিজ পদাৰ্থ” খুলি উপলব্ধ তথ্য চাওক।",summaryTitle:"📊 দৈনিক ফিটনেছৰ সাৰাংশ",target:"দৈনিক কেলৰিৰ লক্ষ্য",consumed:"খাদ্যৰ পৰা গ্ৰহণ কৰা কেলৰি",burned:"ব্যায়ামত খৰচ হোৱা কেলৰি",remaining:"অৱশিষ্ট কেলৰি",footerTagline:"স্বাস্থ্যসন্মত আহাৰ গ্ৰহণ কৰক, সক্ৰিয় হৈ থাকক 🌿",developed:"❤️-ৰে নিৰ্মাণ কৰিছে বিদ্যুৎ কলিতাই",rights:"সৰ্বস্বত্ব সংৰক্ষিত।",notice:"মূল ডিজাইন, ব্ৰেণ্ডিং আৰু বিষয়বস্তুৰ স্বত্ব সংৰক্ষিত। তৃতীয় পক্ষৰ সামগ্ৰী নিজ নিজ অনুজ্ঞাপত্ৰৰ অধীনত থাকিব।",grams:"পৰিমাণ (গ্ৰাম)",per100:"প্ৰতি ১০০ গ্ৰামত",vitamins:"ভিটামিন আৰু খনিজ পদাৰ্থ",calories:"কেলৰি",calculation:"আপোনাৰ ফলাফল",bmr:"BMR",maintenanceResult:"ওজন বজাই ৰখাৰ কেলৰি",bmi:"BMI",bmiNote:"BMI হৈছে স্বাস্থ্য পৰীক্ষাৰ এটা সূচক, ৰোগ নিৰ্ণয় নহয়।",estimatedBurn:"আনুমানিক খৰচ হোৱা কেলৰি",invalidProfile:"সঠিক তথ্য দিয়ক। এই কেলকুলেটৰ ১৮–১০০ বছৰ বয়সৰ প্ৰাপ্তবয়স্কৰ বাবে।",invalidExercise:"সঠিক ওজন আৰু ব্যায়ামৰ সময় দিয়ক।",notAvailable:"তথ্য উপলব্ধ নহয়",sourceNote:"মানসমূহ আনুমানিক। ৰেচিপি, উপাদান, ৰন্ধন পদ্ধতি আৰু খাদ্যৰ প্ৰকাৰ অনুসৰি পুষ্টিৰ মান সলনি হ’ব পাৰে।",rawCooked:"খাদ্যৰ অৱস্থা",cooked:"ৰন্ধা / প্ৰস্তুত",raw:"কেঁচা / শুকান"},
+hi:{subtitle:"आपका व्यक्तिगत फिटनेस और असमिया भोजन पोषण कैलकुलेटर।",language:"भाषा चुनें",calculateFirst:"पहले गणना करें",personal:"👤 व्यक्तिगत जानकारी",age:"आयु (वर्ष)",gender:"लिंग",male:"पुरुष",female:"महिला",weight:"वजन (किग्रा)",height:"ऊंचाई (सेमी)",activity:"गतिविधि का स्तर",act1:"कोई व्यायाम नहीं",act2:"हल्का व्यायाम",act3:"मध्यम व्यायाम",act4:"बहुत सक्रिय",act5:"अत्यधिक सक्रिय",goal:"फिटनेस का लक्ष्य",maintain:"वजन बनाए रखें",lose:"वजन कम करें",gain:"वजन बढ़ाएं",calcCalories:"मेरी कैलोरी की गणना करें",exerciseTitle:"🏃 व्यायाम कैलकुलेटर",exerciseType:"व्यायाम का प्रकार",walking:"पैदल चलना",running:"दौड़ना",cycling:"साइकिल चलाना",weights:"वेट ट्रेनिंग",yoga:"योग",swimming:"तैराकी",badminton:"बैडमिंटन",football:"फुटबॉल",dancing:"नृत्य",duration:"व्यायाम की अवधि (मिनट)",calcBurn:"खर्च हुई कैलोरी की गणना करें",foodTitle:"🍚 असमिया भोजन पोषण कैलकुलेटर",foodIntro:"भोजन चुनें और वास्तव में खाई गई मात्रा ग्राम में दर्ज करें।",foodHint:"पके हुए भोजन के लिए खाने योग्य पका हुआ वजन दर्ज करें। उदाहरण के लिए, यदि आपकी मात्रा 150 ग्राम है तो 150 लिखें। मान प्रति 100 ग्राम के अनुमान हैं और उसी अनुपात में बदलेंगे।",totalForSelected:"चुने गए सभी खाद्य पदार्थों का कुल पोषण",protein:"प्रोटीन",carbs:"कार्बोहाइड्रेट",fat:"वसा",fibre:"फाइबर",microHint:"उपलब्ध सूक्ष्म पोषक तत्व देखने के लिए हर भोजन के नीचे “विटामिन और खनिज” खोलें।",summaryTitle:"📊 दैनिक फिटनेस सारांश",target:"दैनिक कैलोरी लक्ष्य",consumed:"भोजन से ली गई कैलोरी",burned:"व्यायाम से खर्च कैलोरी",remaining:"शेष कैलोरी",footerTagline:"स्वस्थ भोजन करें, सक्रिय रहें 🌿",developed:"❤️ के साथ विकसित: Bidyut Kalita",rights:"सर्वाधिकार सुरक्षित।",notice:"मूल डिज़ाइन, ब्रांडिंग और सामग्री कॉपीराइट द्वारा संरक्षित हैं। तृतीय-पक्ष सामग्री उनके संबंधित लाइसेंस के अधीन है।",grams:"मात्रा (ग्राम)",per100:"प्रति 100 ग्राम",vitamins:"विटामिन और खनिज",calories:"कैलोरी",calculation:"आपके परिणाम",bmr:"BMR",maintenanceResult:"वजन बनाए रखने की कैलोरी",bmi:"BMI",bmiNote:"BMI एक प्रारंभिक जांच का माप है, निदान नहीं।",estimatedBurn:"अनुमानित खर्च हुई कैलोरी",invalidProfile:"सही जानकारी दर्ज करें। यह कैलकुलेटर 18–100 वर्ष के वयस्कों के लिए है।",invalidExercise:"सही वजन और व्यायाम की अवधि दर्ज करें।",notAvailable:"उपलब्ध नहीं",sourceNote:"मान अनुमानित हैं। रेसिपी, सामग्री, पकाने की विधि और खाद्य किस्म से पोषण बदल सकता है।",rawCooked:"भोजन की स्थिति",cooked:"पका हुआ / तैयार",raw:"कच्चा / सूखा"}
 };
 
-const foods = [
-["Cooked rice (Bhat)", "ৰন্ধা ভাত", "पका हुआ चावल",130,2.7,28,0.3],
-["Dal", "দাইল", "दाल",116,9,20,0.4],
-["Masor tenga", "মাছৰ টেঙা", "मछली का खट्टा करी",110,12,4,5],
-["Fish curry", "মাছৰ জোল", "मछली की करी",140,15,3,7],
-["Fish fry", "মাছ ভজা", "तली हुई मछली",220,20,2,14],
-["Boiled egg", "সিজোৱা কণী", "उबला अंडा",78,6.3,0.6,5.3],
-["Chicken curry", "কুকুৰাৰ মাংসৰ আঞ্জা", "चिकन करी",190,24,3,9],
-["Pork curry", "গাহৰি মাংসৰ আঞ্জা", "सूअर के मांस की करी",300,20,2,24],
-["Aloo pitika", "আলু পিটিকা", "आलू पिटिका",150,2,25,5],
-["Mixed vegetables", "মিশ্ৰিত শাক-পাচলি", "मिश्रित सब्जियां",70,3,12,2],
-["Khar", "খাৰ", "खार",45,2,5,2],
-["Roti", "ৰুটি", "रोटी",110,3.5,22,1],
-["Banana", "কল", "केला",105,1.3,27,0.4],
-["Milk (100ml)", "গাখীৰ (১০০ মি.লি.)", "दूध (100 मि.ली.)",61,3.2,4.8,3.3],
-["Curd", "দৈ", "दही",98,3.5,4.7,5],
-["Puffed rice (Muri)", "মুড়ি", "मुरमुरा",115,2,25,0.2],
-["Omelette", "কণীৰ অমলেট", "अंडे का आमलेट",120,7,1,10],
-["Paratha", "পৰঠা", "पराठा",220,5,30,9]
+const NUTRIENTS={
+rice:{calcium:10,iron:0.2,potassium:35,magnesium:12,phosphorus:43,sodium:1,b1:0.02,b3:0.4,folate:3},
+dal:{calcium:19,iron:3.3,potassium:369,magnesium:36,phosphorus:180,sodium:2,b1:0.17,b6:0.18,folate:181},
+fish:{calcium:20,iron:0.8,potassium:300,magnesium:30,phosphorus:200,sodium:60,b12:2.5,d:4},
+egg:{calcium:50,iron:1.2,potassium:126,phosphorus:172,sodium:124,b2:0.5,b12:1.1,d:2},
+chicken:{calcium:15,iron:1,potassium:256,phosphorus:210,sodium:70,b3:13,b6:0.6,b12:0.3},
+pork:{calcium:14,iron:0.9,potassium:300,phosphorus:210,sodium:60,b1:0.7,b3:5,b6:0.4,b12:0.7},
+banana:{calcium:5,iron:0.3,potassium:358,magnesium:27,phosphorus:22,sodium:1,c:8.7,b6:0.37,folate:20},
+milk:{calcium:113,potassium:132,phosphorus:84,sodium:43,b2:0.18,b12:0.45,a:46,d:1.2},
+curd:{calcium:121,potassium:155,phosphorus:95,sodium:46,b2:0.14,b12:0.4},
+greens:{calcium:50,iron:1.5,potassium:250,magnesium:30,vitA:100,c:15,folate:35},
+potato:{calcium:12,iron:0.8,potassium:425,magnesium:23,phosphorus:57,c:20,b6:0.3},
+wheat:{calcium:25,iron:2.5,potassium:120,magnesium:40,phosphorus:100,b1:0.2,b3:2}
+};
+
+const foods=[
+{id:"rice",names:["Cooked rice (Bhat)","ৰন্ধা ভাত","पका हुआ चावल"],state:"cooked",kcal:130,p:2.7,c:28.2,f:0.3,fibre:0.4,group:"rice"},
+{id:"dal",names:["Dal (plain cooked)","দাইল (ৰন্ধা)","दाल (पकी हुई)"],state:"cooked",kcal:116,p:9,c:20.1,f:0.4,fibre:7.9,group:"dal"},
+{id:"masor",names:["Masor tenga (recipe estimate)","মাছৰ টেঙা (ৰেচিপি অনুসৰি)","मछली का खट्टा करी (रेसिपी अनुमान)"],state:"cooked",kcal:110,p:12,c:4,f:5,fibre:0.5,group:"fish"},
+{id:"fishcurry",names:["Fish curry (recipe estimate)","মাছৰ জোল (ৰেচিপি অনুসৰি)","मछली की करी (रेसिपी अनुमान)"],state:"cooked",kcal:140,p:15,c:3,f:7,fibre:0.4,group:"fish"},
+{id:"fishfry",names:["Fish fry (recipe estimate)","মাছ ভজা (ৰেচিপি অনুসৰি)","तली हुई मछली (रेसिपी अनुमान)"],state:"cooked",kcal:220,p:20,c:2,f:14,fibre:0,group:"fish"},
+{id:"egg",names:["Boiled egg","সিজোৱা কণী","उबला अंडा"],state:"cooked",kcal:155,p:12.6,c:1.1,f:10.6,fibre:0,group:"egg"},
+{id:"chicken",names:["Chicken curry (recipe estimate)","কুকুৰাৰ মাংসৰ আঞ্জা (ৰেচিপি অনুসৰি)","चिकन करी (रेसिपी अनुमान)"],state:"cooked",kcal:190,p:24,c:3,f:9,fibre:0.3,group:"chicken"},
+{id:"pork",names:["Pork curry (recipe estimate)","গাহৰি মাংসৰ আঞ্জা (ৰেচিপি অনুসৰি)","सूअर के मांस की करी (रेसिपी अनुमान)"],state:"cooked",kcal:300,p:20,c:2,f:24,fibre:0.2,group:"pork"},
+{id:"aloo",names:["Aloo pitika (recipe estimate)","আলু পিটিকা (ৰেচিপি অনুসৰি)","आलू पिटिका (रेसिपी अनुमान)"],state:"cooked",kcal:150,p:2,c:25,f:5,fibre:2.5,group:"potato"},
+{id:"vegetables",names:["Mixed vegetables (recipe estimate)","মিশ্ৰিত শাক-পাচলি (ৰেচিপি অনুসৰি)","मिश्रित सब्जियां (रेसिपी अनुमान)"],state:"cooked",kcal:70,p:3,c:12,f:2,fibre:3,group:"greens"},
+{id:"khar",names:["Khar (recipe estimate)","খাৰ (ৰেচিপি অনুসৰি)","खार (रेसिपी अनुमान)"],state:"cooked",kcal:45,p:2,c:5,f:2,fibre:1,group:"greens"},
+{id:"roti",names:["Roti","ৰুটি","रोटी"],state:"cooked",kcal:297,p:9,c:55,f:4,fibre:8,group:"wheat"},
+{id:"banana",names:["Banana","কল","केला"],state:"raw",kcal:89,p:1.1,c:22.8,f:0.3,fibre:2.6,group:"banana"},
+{id:"milk",names:["Cow milk","গাখীৰ","गाय का दूध"],state:"raw",kcal:61,p:3.2,c:4.8,f:3.3,fibre:0,group:"milk"},
+{id:"curd",names:["Plain curd","দৈ","सादा दही"],state:"cooked",kcal:61,p:3.5,c:4.7,f:3.3,fibre:0,group:"curd"},
+{id:"muri",names:["Puffed rice (Muri)","মুড়ি","मुरमुरा"],state:"raw",kcal:402,p:6.3,c:89,f:0.5,fibre:1.0,group:"rice"},
+{id:"omelette",names:["Omelette (recipe estimate)","কণীৰ অমলেট (ৰেচিপি অনুসৰি)","अंडे का आमलेट (रेसिपी अनुमान)"],state:"cooked",kcal:190,p:13,c:1.5,f:14,fibre:0,group:"egg"},
+{id:"paratha",names:["Paratha (recipe estimate)","পৰঠা (ৰেচিপি অনুসৰি)","पराठा (रेसिपी अनुमान)"],state:"cooked",kcal:326,p:7,c:48,f:12,fibre:3,group:"wheat"}
 ];
+// Corrected explicit numeric value for puffed rice carbohydrate.
+foods.find(x=>x.id==="muri").c=89;
 
-const quantities = {};
-let dailyTarget = 0;
-let exerciseBurn = 0;
-let currentLanguage = "en";
+const nutrientLabels={
+en:{calcium:"Calcium (mg)",iron:"Iron (mg)",potassium:"Potassium (mg)",magnesium:"Magnesium (mg)",phosphorus:"Phosphorus (mg)",sodium:"Sodium (mg)",a:"Vitamin A (µg)",vitA:"Vitamin A (µg)",c:"Vitamin C (mg)",d:"Vitamin D (µg)",e:"Vitamin E (mg)",b1:"Vitamin B1 (mg)",b2:"Vitamin B2 (mg)",b3:"Vitamin B3 (mg)",b6:"Vitamin B6 (mg)",b12:"Vitamin B12 (µg)",folate:"Folate / B9 (µg)",zinc:"Zinc (mg)"},
+as:{calcium:"কেলচিয়াম (মি.গ্ৰা.)",iron:"আইৰণ (মি.গ্ৰা.)",potassium:"পটাছিয়াম (মি.গ্ৰা.)",magnesium:"মেগনেছিয়াম (মি.গ্ৰা.)",phosphorus:"ফছফৰাছ (মি.গ্ৰা.)",sodium:"ছডিয়াম (মি.গ্ৰা.)",a:"ভিটামিন A (µg)",vitA:"ভিটামিন A (µg)",c:"ভিটামিন C (মি.গ্ৰা.)",d:"ভিটামিন D (µg)",e:"ভিটামিন E (মি.গ্ৰা.)",b1:"ভিটামিন B1 (মি.গ্ৰা.)",b2:"ভিটামিন B2 (মি.গ্ৰা.)",b3:"ভিটামিন B3 (মি.গ্ৰা.)",b6:"ভিটামিন B6 (মি.গ্ৰা.)",b12:"ভিটামিন B12 (µg)",folate:"ফ’লেট / B9 (µg)",zinc:"জিংক (মি.গ্ৰা.)"},
+hi:{calcium:"कैल्शियम (मि.ग्रा.)",iron:"आयरन (मि.ग्रा.)",potassium:"पोटैशियम (मि.ग्रा.)",magnesium:"मैग्नीशियम (मि.ग्रा.)",phosphorus:"फॉस्फोरस (मि.ग्रा.)",sodium:"सोडियम (मि.ग्रा.)",a:"विटामिन A (µg)",vitA:"विटामिन A (µg)",c:"विटामिन C (मि.ग्रा.)",d:"विटामिन D (µg)",e:"विटामिन E (मि.ग्रा.)",b1:"विटामिन B1 (मि.ग्रा.)",b2:"विटामिन B2 (मि.ग्रा.)",b3:"विटामिन B3 (मि.ग्रा.)",b6:"विटामिन B6 (मि.ग्रा.)",b12:"विटामिन B12 (µg)",folate:"फोलेट / B9 (µg)",zinc:"जिंक (मि.ग्रा.)"}
+};
 
-function t(key){
-return translations[currentLanguage][key] || translations.en[key] || key;
-}
+let lang="en", dailyTarget=0, exerciseBurn=0;
+const amounts={};
+const tr=k=>T[lang][k]||T.en[k]||k;
+const fmt=(n,d=1)=>Number(n).toFixed(d);
 
-function changeLanguage(lang){
-currentLanguage = lang;
-document.documentElement.lang = lang;
-applyTranslations();
-renderFoods();
-updateFood();
-if(dailyTarget) calculate();
-if(document.getElementById("exerciseResult").hidden === false){
-showExerciseResult();
-}
-}
-
-function applyTranslations(){
-document.querySelectorAll("[data-i18n]").forEach(el=>{
-const key = el.getAttribute("data-i18n");
-if(translations[currentLanguage][key]){
-el.textContent = t(key);
-}
-});
-
-document.getElementById("target").textContent =
-dailyTarget ? dailyTarget+" kcal" : t("calculateFirst");
-
-document.getElementById("burned").textContent = exerciseBurn+" kcal";
-updateRemaining();
-}
-
-function renderFoods(){
-const list = document.getElementById("foodList");
-list.innerHTML = "";
-
-foods.forEach((f,i)=>{
-const row = document.createElement("div");
-row.className = "foodrow";
-
-const name = document.createElement("div");
-const foodName = f[currentLanguage==="as"?1:currentLanguage==="hi"?2:0];
-
-const bold = document.createElement("b");
-bold.textContent = foodName;
-
-const small = document.createElement("small");
-small.textContent = f[3]+" "+t("serving");
-
-name.append(bold,document.createElement("br"),small);
-
-const input = document.createElement("input");
-input.type = "number";
-input.min = "0";
-input.step = "0.5";
-input.placeholder = "0";
-input.value = quantities[i] || "";
-input.setAttribute("aria-label",foodName+" servings");
-
-input.addEventListener("input",()=>{
-quantities[i] = Math.max(0,Number(input.value)||0);
-updateFood();
-});
-
-row.append(name,input);
-list.appendChild(row);
-});
-}
-
-function updateFood(){
-let kcal=0,p=0,c=0,fat=0;
-
-foods.forEach((f,i)=>{
-let q=quantities[i]||0;
-kcal+=f[3]*q;
-p+=f[4]*q;
-c+=f[5]*q;
-fat+=f[6]*q;
-});
-
-document.getElementById("foodTotal").textContent=Math.round(kcal)+" kcal";
-document.getElementById("protein").textContent=p.toFixed(1)+" g";
-document.getElementById("carbs").textContent=c.toFixed(1)+" g";
-document.getElementById("fat").textContent=fat.toFixed(1)+" g";
-document.getElementById("consumed").textContent=Math.round(kcal)+" kcal";
-
-updateRemaining();
-}
-
-function calculate(){
-let age=Number(document.getElementById("age").value);
-let w=Number(document.getElementById("weight").value);
-let h=Number(document.getElementById("height").value);
-let gender=document.getElementById("gender").value;
-let activity=Number(document.getElementById("activity").value);
-let goal=document.getElementById("goal").value;
-
-if(!age||age<18||age>100||!w||w<=0||!h||h<=0||h>250){
-alert(t("validDetails"));
-return;
-}
-
-let bmr=10*w+6.25*h-5*age+(gender==="male"?5:-161);
-let maintenance=bmr*activity;
-
-dailyTarget=Math.round(maintenance+(goal==="lose"?-300:goal==="gain"?250:0));
-
-let bmi=w/((h/100)**2);
-
-document.getElementById("profileResult").hidden=false;
-document.getElementById("profileResult").innerHTML=`
-<h3>${t("yourResults")}</h3>
-<div class="big">${dailyTarget} kcal/day</div>
-${t("dailyCalorieTarget")}<br><br>
-${t("bmr")}: <b>${Math.round(bmr)} kcal</b><br>
-${t("maintenance")}: <b>${Math.round(maintenance)} kcal</b><br>
-${t("bmi")}: <b>${bmi.toFixed(1)}</b><br>
-<small>${t("bmiNote")}</small>`;
-
-document.getElementById("target").textContent=dailyTarget+" kcal";
-updateFood();
-}
-
-function showExerciseResult(){
-document.getElementById("exerciseResult").hidden=false;
-document.getElementById("exerciseResult").innerHTML=
-`${t("estimatedBurned")} <div class="big">${exerciseBurn} kcal</div>`;
-}
-
-function calculateExercise(){
-let w=Number(document.getElementById("weight").value);
-let met=Number(document.getElementById("exercise").value);
-let mins=Number(document.getElementById("duration").value);
-
-if(!w||w<=0||!mins||mins<=0||mins>600){
-alert(t("validExercise"));
-return;
-}
-
-exerciseBurn=Math.round(met*3.5*w/200*mins);
-showExerciseResult();
-
+function changeLanguage(value){lang=value;document.documentElement.lang=value;applyText();renderFoods();updateFood();if(dailyTarget)calculate(false);if(!document.getElementById("exerciseResult").hidden)showExerciseResult();}
+function applyText(){
+document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(T[lang][k])el.textContent=tr(k);});
+document.getElementById("target").textContent=dailyTarget?Math.round(dailyTarget)+" kcal":tr("calculateFirst");
 document.getElementById("burned").textContent=exerciseBurn+" kcal";
-updateRemaining();
 }
-
-function updateRemaining(){
-let food=0;
-
-foods.forEach((f,i)=>{
-food+=f[3]*(quantities[i]||0);
+function renderFoods(){
+const list=document.getElementById("foodList");list.innerHTML="";
+foods.forEach((food,index)=>{
+const item=document.createElement("div");item.className="food-item";
+const top=document.createElement("div");top.className="food-top";
+const name=document.createElement("div");
+const title=document.createElement("div");title.className="food-name";title.textContent=food.names[lang==="as"?1:lang==="hi"?2:0];
+const meta=document.createElement("div");meta.className="food-meta";meta.textContent=`${food.kcal} kcal ${tr("per100")} · ${food.state==="cooked"?(lang==="as"?"ৰন্ধা":lang==="hi"?"पका हुआ":"cooked"):(lang==="as"?"কেঁচা/শুকান":lang==="hi"?"कच्चा/सूखा":"raw/dry")}`;
+name.append(title,meta);
+const field=document.createElement("div");
+const label=document.createElement("label");label.textContent=tr("grams");
+const input=document.createElement("input");input.type="number";input.min="0";input.max="10000";input.step="1";input.placeholder="e.g. 150";input.value=amounts[index]||"";
+input.setAttribute("aria-label",tr("grams")+" - "+title.textContent);
+input.addEventListener("input",()=>{amounts[index]=Math.max(0,Math.min(10000,Number(input.value)||0));updateFood();});
+field.append(label,input);top.append(name,field);item.append(top);
+const details=document.createElement("details");details.className="food-details";
+const summary=document.createElement("summary");summary.textContent=tr("vitamins");details.append(summary);
+const values=document.createElement("div");values.className="nutrient-grid";
+const micro=NUTRIENTS[food.group]||{};
+const keys=Object.keys(micro);
+if(keys.length===0){const no=document.createElement("p");no.className="hint";no.textContent=tr("notAvailable");values.append(no);}
+keys.forEach(key=>{
+const box=document.createElement("div");box.className="nutrient";
+const label=document.createElement("span");label.textContent=nutrientLabels[lang][key]||key;
+const val=document.createElement("b");val.dataset.micro=key;val.textContent=fmt(micro[key],2);
+box.append(label,val);values.append(box);
 });
-
-document.getElementById("remaining").textContent=
-dailyTarget?Math.round(dailyTarget-food+exerciseBurn)+" kcal":"-";
+details.append(values);
+const note=document.createElement("p");note.className="hint";note.textContent=tr("sourceNote");details.append(note);
+item.append(details);list.append(item);
+});
 }
-
-document.getElementById("copyright-year").textContent =
-new Date().getFullYear();
-
-renderFoods();
-applyTranslations();
+function updateFood(){
+let total={kcal:0,p:0,c:0,f:0,fibre:0};
+foods.forEach((food,i)=>{const factor=(amounts[i]||0)/100;total.kcal+=food.kcal*factor;total.p+=food.p*factor;total.c+=food.c*factor;total.f+=food.f*factor;total.fibre+=food.fibre*factor;});
+document.getElementById("foodTotal").textContent=Math.round(total.kcal)+" kcal";
+document.getElementById("protein").textContent=fmt(total.p)+" g";
+document.getElementById("carbs").textContent=fmt(total.c)+" g";
+document.getElementById("fat").textContent=fmt(total.f)+" g";
+document.getElementById("fibre").textContent=fmt(total.fibre)+" g";
+document.getElementById("consumed").textContent=Math.round(total.kcal)+" kcal";
+updateRemaining(total.kcal);
+document.querySelectorAll(".food-item").forEach((item,index)=>{
+const micro=NUTRIENTS[foods[index].group]||{};
+item.querySelectorAll("[data-micro]").forEach(el=>{const key=el.dataset.micro;el.textContent=fmt(micro[key]*(amounts[index]||0)/100,2);});
+});
+}
+function calculate(showAlert=true){
+const age=Number(document.getElementById("age").value),w=Number(document.getElementById("weight").value),h=Number(document.getElementById("height").value);
+const gender=document.getElementById("gender").value,activity=Number(document.getElementById("activity").value),goal=document.getElementById("goal").value;
+if(!age||age<18||age>100||!w||w<=0||!h||h<=0||h>250){if(showAlert)alert(tr("invalidProfile"));return;}
+const bmr=10*w+6.25*h-5*age+(gender==="male"?5:-161),maintenance=bmr*activity;
+dailyTarget=Math.round(maintenance+(goal==="lose"?-300:goal==="gain"?250:0));
+const bmi=w/((h/100)**2);
+document.getElementById("profileResult").hidden=false;
+document.getElementById("profileResult").innerHTML=`<h3>${tr("calculation")}</h3><div class="big">${dailyTarget} kcal/day</div>${tr("target")}<br><br>${tr("bmr")}: <b>${Math.round(bmr)} kcal</b><br>${tr("maintenanceResult")}: <b>${Math.round(maintenance)} kcal</b><br>${tr("bmi")}: <b>${bmi.toFixed(1)}</b><br><small>${tr("bmiNote")}</small>`;
+document.getElementById("target").textContent=dailyTarget+" kcal";updateFood();
+}
+function showExerciseResult(){document.getElementById("exerciseResult").hidden=false;document.getElementById("exerciseResult").innerHTML=`${tr("estimatedBurn")}<div class="big">${exerciseBurn} kcal</div>`;}
+function calculateExercise(){
+const w=Number(document.getElementById("weight").value),met=Number(document.getElementById("exercise").value),mins=Number(document.getElementById("duration").value);
+if(!w||w<=0||!mins||mins<=0||mins>600){alert(tr("invalidExercise"));return;}
+exerciseBurn=Math.round(met*3.5*w/200*mins);showExerciseResult();document.getElementById("burned").textContent=exerciseBurn+" kcal";updateRemaining();
+}
+function updateRemaining(foodKcal){
+if(foodKcal===undefined){foodKcal=0;foods.forEach((food,i)=>foodKcal+=food.kcal*(amounts[i]||0)/100);}
+document.getElementById("remaining").textContent=dailyTarget?Math.round(dailyTarget-foodKcal+exerciseBurn)+" kcal":"-";
+}
+document.getElementById("copyright-year").textContent=new Date().getFullYear();
+applyText();renderFoods();updateFood();
 </script>
-
 </body>
 </html>
