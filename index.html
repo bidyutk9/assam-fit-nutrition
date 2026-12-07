@@ -108,8 +108,90 @@ Fat: <b id="fat">0 g</b>
 </section>
 
 </main>
-<footer>Assam Fit & Nutrition · Eat healthy, stay active 🌿 Developed with ❤️ by Bidyut Kalita
-  </footer>
+<footer class="site-footer">
+    <div class="footer-brand">BIDYUTSCREATIONS</div>
+
+    <p class="footer-tagline">Create • Inspire • Grow</p>
+
+    <div class="footer-divider"></div>
+
+    <h3>Assam Fit &amp; Nutrition</h3>
+
+    <p>Eat healthy, stay active 🌿</p>
+
+    <p>Developed with ❤️ by Bidyut Kalita</p>
+
+    <p class="copyright">
+        © <span id="copyright-year"></span>
+        Bidyut Kalita. All Rights Reserved.
+    </p>
+
+    <small class="footer-notice">
+        Original design, branding and content are protected by copyright.
+        Third-party materials remain subject to their respective licences.
+    </small>
+</footer>
+
+<style>
+.site-footer {
+    margin-top: 35px;
+    padding: 30px 15px;
+    text-align: center;
+    background: #eaf3f0;
+    color: #176b45;
+    border-top: 1px solid #d5e7dc;
+    line-height: 1.8;
+}
+
+.footer-brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer-tagline {
+    margin: 3px 0 15px;
+    font-size: 13px;
+    color: #557568;
+}
+
+.footer-divider {
+    width: 55px;
+    height: 2px;
+    background: #78a98b;
+    margin: 12px auto 18px;
+}
+
+.site-footer h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.site-footer p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.site-footer .copyright {
+    margin-top: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footer-notice {
+    display: block;
+    max-width: 600px;
+    margin: 10px auto 0;
+    color: #718078;
+    font-size: 10px;
+    line-height: 1.6;
+}
+</style>
+
+<script>
+document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+</script>
 
 <script>
 const foods = [
